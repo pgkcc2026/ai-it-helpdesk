@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.v1.auth import router as auth_router
 from app.core.config import settings
 from app.core.database import SessionLocal
 
@@ -13,6 +14,8 @@ app = FastAPI(
     description="생성형 AI 기반 사내 IT 문의 및 티켓 관리 API",
 )
 
+# 인증 API 등록
+app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
